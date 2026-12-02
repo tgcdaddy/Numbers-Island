@@ -142,7 +142,15 @@ GOOGLE PLAY GUIDE - Steps to publish the app on Google Play:
 
   .stage-home-prompt{ left:24%; top:24.2%; width:52%; height:7.4%; flex-direction:column; gap:2px; pointer-events:auto; cursor:pointer; }
   .stage-home-prompt .shp-title{ color:#0c2f57; font-weight:900; font-family:'Lalezar',sans-serif; font-size:clamp(11px,3.6vw,16px); }
-  .stage-home-prompt .shp-sub{ color:#3a6b62; font-weight:800; font-family:'IBM Plex Sans Arabic'; font-size:clamp(8px,2.3vw,10px); }
+  .stage-home-prompt .shp-sub{ color:#eafffb; font-weight:800; font-family:'IBM Plex Sans Arabic'; font-size:clamp(8.5px,2.5vw,11px);
+    background:#06222e; border:1.5px solid #19ffd6; border-radius:999px; padding:2px 12px; letter-spacing:.2px;
+    text-shadow:0 0 4px #19ffd6,0 0 9px #19ffd6;
+    box-shadow:0 0 6px #19ffd6,0 0 14px rgba(25,255,214,.75),inset 0 0 8px rgba(25,255,214,.35);
+    animation:neonPulse 1.6s ease-in-out infinite; }
+  @keyframes neonPulse{
+    0%,100%{ box-shadow:0 0 5px #19ffd6,0 0 11px rgba(25,255,214,.6),inset 0 0 6px rgba(25,255,214,.25); text-shadow:0 0 3px #19ffd6,0 0 7px #19ffd6; transform:scale(1); }
+    50%{ box-shadow:0 0 9px #19ffd6,0 0 22px #19ffd6,0 0 34px rgba(25,255,214,.55),inset 0 0 12px rgba(25,255,214,.5); text-shadow:0 0 6px #fff,0 0 12px #19ffd6,0 0 18px #19ffd6; transform:scale(1.05); }
+  }
 
   .stage-points{ left:26.7%; top:60.6%; width:22.8%; height:5.4%; color:#fff5d6; font-weight:900;
     font-family:'Lalezar', sans-serif; font-size:clamp(11px,3.8vw,16px); text-shadow:0 1px 3px rgba(0,0,0,.75);
