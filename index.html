@@ -47,7 +47,7 @@ GOOGLE PLAY GUIDE - Steps to publish the app on Google Play:
   <link rel="apple-touch-icon" sizes="512x512" href="icon-512.png">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>Numbers Island v1.5</title>
+<title>Numbers Island v1.6</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Tajawal:wght@400;500;700;900&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -136,12 +136,14 @@ GOOGLE PLAY GUIDE - Steps to publish the app on Google Play:
 
   .stage-question{ left:26.5%; top:24.6%; width:47%; height:6.6%; color:#0c2f57; font-weight:900;
     font-family:'Lalezar', sans-serif; font-size:clamp(15px,5.8vw,25px); }
-  .stage-qcount{ left:77.8%; top:23.2%; width:21.7%; height:10.7%; color:#fff; font-weight:900; text-shadow:0 0 3px #0c2f57,0 1px 2px #0c2f57,1px 0 2px #0c2f57,-1px 0 2px #0c2f57;
+  .stage-qcount{ left:77.8%; top:24.5%; width:21.7%; height:10.7%; color:#fff; font-weight:900; text-shadow:0 0 3px #0c2f57,0 1px 2px #0c2f57,1px 0 2px #0c2f57,-1px 0 2px #0c2f57;
     font-family:'Lalezar', sans-serif; font-size:clamp(13px,4.4vw,19px); flex-direction:column; }
   .stage-qcount small{ font-size:.48em; font-family:'IBM Plex Sans Arabic'; font-weight:800; opacity:.85; display:block; }
 
   .stage-home-prompt{ left:24%; top:24.2%; width:52%; height:7.4%; flex-direction:column; gap:2px; pointer-events:auto; cursor:pointer; }
   .stage-home-prompt .shp-title{ color:#fff; font-weight:900; font-family:'Lalezar',sans-serif; font-size:clamp(10.5px,3.4vw,15px); max-width:72%; text-align:center; line-height:1.1; text-shadow:0 0 3px #0c2f57,0 1px 2px #0c2f57,1px 0 2px #0c2f57,-1px 0 2px #0c2f57; }
+  .stage-home-prompt .shp-title-svg{ width:96%; height:auto; overflow:visible; display:block; }
+  .stage-home-prompt .shp-title-svg text{ font-family:'Lalezar',sans-serif; font-size:13.5px; fill:#fff; stroke:#0c2f57; stroke-width:2.2px; paint-order:stroke fill; letter-spacing:.2px; }
   .stage-home-prompt .shp-sub{ color:#fff; font-weight:900; font-family:'Lalezar',sans-serif; font-size:clamp(15px,5vw,22px); letter-spacing:1.5px;
     background:none; border:none; padding:0; animation:neonText 1.6s ease-in-out infinite; }
   @keyframes neonText{
@@ -485,7 +487,7 @@ GOOGLE PLAY GUIDE - Steps to publish the app on Google Play:
     <div class="stage-el stage-compass-hint" id="stageCompassHint">Home</div>
 
     <div class="stage-el stage-home-prompt" id="plaqueHome" onclick="handleDaily()">
-      <div class="shp-title" data-i18n="hero_title">Ready for today’s challenge?</div>
+      <svg class="shp-title-svg" viewBox="0 0 200 26" preserveAspectRatio="xMidYMid meet"><path id="shpArc" d="M 6,22 Q 100,4 194,22" fill="none"/><text><textPath href="#shpArc" startOffset="50%" text-anchor="middle">Ready for today’s challenge?</textPath></text></svg>
       <div class="shp-sub" data-i18n="start_daily_btn">Start</div>
     </div>
     <div class="stage-el stage-question hidden" id="stageQuestion"></div>
@@ -517,10 +519,11 @@ GOOGLE PLAY GUIDE - Steps to publish the app on Google Play:
     </div>
   </div>
 
+  <div id="premWrap" style="text-align:center;padding:8px 14px 0;">
+    <button class="btn btn-gold" id="premBtn" style="display:none;width:100%;max-width:360px;margin:0 auto;" onclick="showUpgr()">⭐ Subscribe for Full Version</button>
+  </div>
+
   <div id="home">
-    <div style="text-align:center;padding:4px 14px 0;">
-      <button class="btn btn-gold" id="premBtn" style="display:none;width:100%;max-width:360px;margin:0 auto;" onclick="showUpgr()">⭐ Subscribe for Full Version</button>
-    </div>
     <div class="wheel-section hidden" id="gridAnchor">
       <h3 data-i18n="choose_area">Choose a topic for free practice</h3>
       <p class="sub" data-i18n="choose_area_desc">Each topic has a large question bank, questions change every time, and your progress is saved.</p>
@@ -554,7 +557,7 @@ GOOGLE PLAY GUIDE - Steps to publish the app on Google Play:
 <div class="overlay hidden" id="aboutOverlay" onclick="closeAbout()">
   <div class="welcome-card" onclick="event.stopPropagation()" style="max-width:380px;">
     <img id="aboutFeatureImg" alt="Numbers Island" style="width:100%;border-radius:14px;box-shadow:var(--shadow);margin-bottom:10px;display:block;">
-    <p style="font-size:13px;color:var(--gold-deep);margin:0 0 18px;font-family:'IBM Plex Sans Arabic';" id="aboutVersionTxt">Numbers Island — v1.5</p>
+    <p style="font-size:13px;color:var(--gold-deep);margin:0 0 18px;font-family:'IBM Plex Sans Arabic';" id="aboutVersionTxt">Numbers Island — v1.6</p>
     <div style="background:var(--cream);border-radius:14px;padding:14px 16px;text-align:right;margin-bottom:16px;">
       <p style="margin:0 0 8px;font-size:14px;color:var(--teal);"><b data-i18n="design_dev">Design & Development:</b><br>Eng. Islam Sabry</p>
       <p style="margin:0 0 8px;font-size:13px;color:var(--teal-light);font-family:'IBM Plex Sans Arabic';">📧 en_islam_sabry@yahoo.com</p>
