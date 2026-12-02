@@ -47,7 +47,7 @@ GOOGLE PLAY GUIDE - Steps to publish the app on Google Play:
   <link rel="apple-touch-icon" sizes="512x512" href="icon-512.png">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>Numbers Island v1.8</title>
+<title>Numbers Island v1.9</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Tajawal:wght@400;500;700;900&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -299,8 +299,16 @@ GOOGLE PLAY GUIDE - Steps to publish the app on Google Play:
   .upgrade-card .u-row{display:flex;gap:8px;margin-bottom:8px;}
   .upgrade-card .u-row .btn{flex:1;min-width:0;font-size:13px;}
   .upgrade-card .u-ig{background:linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);color:#fff;}
-  .upgrade-card .u-hint{margin:0 0 8px;font-size:11px;color:var(--teal-light);line-height:1.4;}
+  .upgrade-card .u-hint{margin:0 0 6px;font-size:11px;color:var(--teal-light);line-height:1.4;}
   .upgrade-card .u-close{position:absolute;top:10px;right:12px;width:34px;height:34px;border-radius:50%;border:none;background:var(--cream);color:var(--teal);font-size:18px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;}
+  /* about – same theme as premium modal */
+  #aboutOverlay .welcome-card{background:linear-gradient(160deg,#134640,#0a2e2a) !important;border:2px solid rgba(242,169,59,.55);}
+  #aboutOverlay #aboutVersionTxt{color:var(--gold) !important;}
+  #aboutOverlay .welcome-card > div[style*="var(--cream)"],#aboutOverlay #premiumInfoWrap > div{background:rgba(255,255,255,.08) !important;}
+  #aboutOverlay .welcome-card p,#aboutOverlay .welcome-card div,#aboutOverlay .welcome-card b{color:#fff !important;}
+  #aboutOverlay .welcome-card #aboutVersionTxt{color:var(--gold) !important;}
+  #aboutOverlay .welcome-card p[data-i18n="copyright_notice"]{color:#cfeee8 !important;opacity:.85 !important;}
+  #aboutOverlay .welcome-card > .btn{background:#0E4D46;color:#fff;border:1.5px solid rgba(255,255,255,.35);}
   /* upgrade modal – game theme */
   .upgrade-card{background:linear-gradient(160deg,#134640,#0a2e2a) !important;border:2px solid rgba(242,169,59,.55);padding:20px 22px 16px !important;overflow-y:auto;width:100%;max-width:380px;}
   .upgrade-card .u-banner{display:block;width:100%;height:auto;border-radius:14px;box-shadow:var(--shadow);margin:0 0 8px;}
@@ -558,7 +566,7 @@ GOOGLE PLAY GUIDE - Steps to publish the app on Google Play:
 <div class="overlay hidden" id="aboutOverlay" onclick="closeAbout()">
   <div class="welcome-card" onclick="event.stopPropagation()" style="max-width:380px;">
     <img id="aboutFeatureImg" alt="Numbers Island" style="width:100%;border-radius:14px;box-shadow:var(--shadow);margin-bottom:10px;display:block;">
-    <p style="font-size:13px;color:var(--gold-deep);margin:0 0 18px;font-family:'IBM Plex Sans Arabic';" id="aboutVersionTxt">Numbers Island — v1.8</p>
+    <p style="font-size:13px;color:var(--gold-deep);margin:0 0 18px;font-family:'IBM Plex Sans Arabic';" id="aboutVersionTxt">Numbers Island — v1.9</p>
     <div style="background:var(--cream);border-radius:14px;padding:14px 16px;text-align:right;margin-bottom:16px;">
       <p style="margin:0 0 8px;font-size:14px;color:var(--teal);"><b data-i18n="design_dev">Design & Development:</b><br>Eng. Islam Sabry</p>
       <p style="margin:0 0 8px;font-size:13px;color:var(--teal-light);font-family:'IBM Plex Sans Arabic';">📧 en_islam_sabry@yahoo.com</p>
@@ -589,7 +597,8 @@ GOOGLE PLAY GUIDE - Steps to publish the app on Google Play:
     <img id="upgBannerImg" class="u-banner" alt="Numbers Island">
     <h2>🔒 Premium Content</h2>
     <ul>
-      <li>✅ Full tables 1–12 <span class="u-note">(free: tables 1–3)</span></li>
+      <li>🎁 7-day full trial, then tables 1–3 stay free</li>
+      <li>✅ Full tables 1–12</li>
       <li>✅ Daily Challenge on all tables</li>
       <li>✅ Speed Challenge on all tables</li>
       <li>✅ Achievements &amp; all future updates</li>
@@ -597,12 +606,12 @@ GOOGLE PLAY GUIDE - Steps to publish the app on Google Play:
     <div class="u-price"><s>$20</s> <b>$10</b> <span>· one-time payment, no subscription</span></div>
     <a href="https://www.paypal.com/ncp/payment/DYHFVFGGJ3BTY" target="_blank" rel="noopener"
        class="btn btn-gold u-full">💳 Buy Full Version Now</a>
+    <p class="u-hint">After paying, send us your device code.</p>
     <div class="u-row">
       <a href="https://wa.me/971505993064" target="_blank" rel="noopener" class="btn btn-gold" onclick="closeUpgr()">💬 WhatsApp</a>
       <a href="https://ig.me/m/numbers.island" target="_blank" rel="noopener" class="btn u-ig" onclick="closeUpgr()">📸 Instagram</a>
     </div>
-    <p class="u-hint">After paying, send us your device code.</p>
-    <div class="u-row">
+        <div class="u-row">
       <button class="btn btn-teal" onclick="closeUpgr();showActiv()">🔑 I have a code</button>
       <button class="btn btn-ghost" onclick="showHowTo()">❓ How to subscribe</button>
     </div>
